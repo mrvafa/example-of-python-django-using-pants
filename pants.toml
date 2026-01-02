@@ -1,0 +1,62 @@
+[GLOBAL]
+pants_version = "2.23.0"
+backend_packages = [
+    "pants.backend.python",
+    "pants.backend.python.lint.autoflake",
+    "pants.backend.python.lint.black",
+    "pants.backend.python.lint.flake8",
+    "pants.backend.python.lint.isort",
+    "pants.backend.python.typecheck.mypy",
+    "pants.backend.codegen.protobuf.python",
+    "pants.backend.python.lint.pylint",
+    "pants.backend.docker",
+    "pants.backend.docker.lint.hadolint",
+    "pants.backend.shell",
+    "pants.backend.shell.lint.shellcheck",
+    "pants.backend.shell.lint.shfmt",
+]
+
+[source]
+root_patterns = ["/", "server"]
+
+[python]
+interpreter_constraints = ["==3.12.*"]
+enable_resolves = true
+resolves = { python-default = "python-default.lock" }
+
+[anonymous-telemetry]
+enabled = false
+
+[flake8]
+install_from_resolve = "python-default"
+args = [
+    "--per-file-ignores=test*:ANN201,**/__init__.py:F401",
+    "--extend-ignore=E203,E266,E501,W503,D101,ANN101,D103,D100,D102,D104,D106,D105,D107",
+    "--inline-quotes=double",
+    "--eradicate-whitelist-extend=isort.*",
+    "--max-line-length=120",
+    "--exclude=**/migrations/*.py"
+]
+
+[autoflake]
+args = [
+    "--ignore-init-module-imports",
+    "--ignore-pass-after-docstring",
+]
+
+[mypy]
+install_from_resolve = "python-default"
+requirements = ["django-stubs[compatible-mypy]"]
+config = "pyproject.toml"
+
+[python-infer]
+string_imports = true
+use_rust_parser = true
+
+[pylint]
+config = "pyproject.toml"
+install_from_resolve = "python-default"
+args = [
+    "--load-plugins=pylint_django",
+    "--django-settings-module=server.core.settings",
+]

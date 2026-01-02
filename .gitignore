@@ -1,0 +1,5 @@
+.pants
+.pants.d
+dist
+.idea
+.code

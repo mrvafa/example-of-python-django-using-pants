@@ -1,0 +1,58 @@
+[tool.isort]
+profile = "black"
+line_length = 120
+skip_glob = [
+    "**/migrations/*.py",
+]
+
+[tool.black]
+line-length = 120
+
+[tool.mypy]
+disallow_untyped_calls = false
+plugins = [
+    "mypy_django_plugin.main",
+]
+strict = true
+[[tool.mypy.overrides]]
+module = [
+    "django_filters",
+]
+ignore_missing_imports = true
+
+[tool.django-stubs]
+django_settings_module = "server.core.settings"
+ignore_missing_settings = true
+strict_settings = false
+
+[tool.pylint]
+py-version = "3.12"
+load-plugins = ["pylint_django"]
+source-roots = ["python", "server"]
+django-settings-module = "server.core.settings"
+disable = [
+    "missing-module-docstring",
+    "missing-class-docstring",
+    "missing-function-docstring",
+    "too-few-public-methods",
+    "too-many-function-args",
+    "too-many-ancestors",
+    "too-many-return-statements",
+    "line-too-long",
+    "http-response-with-content-type-json",
+    "too-many-locals",
+    "unsubscriptable-object",
+    "duplicate-code",
+    "django-settings-module-not-found",
+    "too-many-statements",
+    "too-many-branches",
+    "too-many-boolean-expressions",
+    "too-many-arguments",
+    "too-many-positional-arguments",
+    "too-many-nested-blocks",
+    "wrong-import-order",
+    "fixme",
+    "invalid-name",
+    "consider-using-f-string"
+]
+max-line-length = 120
